@@ -1,0 +1,81 @@
+{
+  "name": "dsh-papilio-shadow",
+  "version": "0.1.0",
+  "description": "梦蝶 · Papilio Shadow：本地优先的 AI 记忆插件（兼容 meow-memory，同一 .dsh-meow/memory.db）。七层记忆 + 认知层 + Papilio 检索（鲜活度/事件时间/三车道/纠正惩罚/预算/短指令静默/证据闸门/疤级保护）+ 图书馆（按卷排架 / 卷内章 / 索书号 CODE-0000 / 编目 / 多字段检索 / 书目卡 / 参见 / 主题词索引 / 推荐架）+ 默认同步四道闸 + 记忆工具集 + CLI。零依赖、MIT。",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "memory",
+    "papilio",
+    "mengdie",
+    "shadow-lite",
+    "memory-library",
+    "volume",
+    "call-number",
+    "library"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "dependencies": {},
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "梦蝶记忆",
+      "en": "Papilio Memory"
+    },
+    "icon": "book",
+    "contributes": {
+      "panels": [
+        {
+          "id": "papilio",
+          "title": {
+            "zh": "梦蝶记忆",
+            "en": "Papilio Memory"
+          },
+          "icon": "book",
+          "placement": [
+            "features",
+            "session.tab"
+          ]
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "papilio-open",
+          "label": {
+            "zh": "记忆设置",
+            "en": "Memory"
+          },
+          "icon": "settings",
+          "panel": "papilio"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# dsh-papilio-shadow bundle patch：把梦蝶记忆插件插入 profile 装配树。
+# ⚠️ 与 dsh-mnemosyne-local / meow-memory **互斥**：三者都做首轮注入 + 关键词命中，同时挂会双注入。
+# 启用本插件时必须先把 dsh-mnemosyne-local 从 bundles 里去掉。
+- insert:
+    - id: dsh-papilio-shadow
+      name: 'dsh-papilio-shadow'
+      config:
+        # 记忆库目录（相对工作区，与 meow-memory / mnemosyne 相同 → 数据零搬运）
+        projectDir: '.dsh-meow'
+        promptLang: 'zh'
+        # 每条用户消息最多注入条数（三车道共享这个名额）
+        hitTopK: 3
+        # 每轮注入字数硬预算（整条丢，不截断半句）
+        budgetChars: 1200
+        # 三车道门槛：保底道 / 常规道各自的 kwHits 门槛与覆盖率门槛
+        normalMinKwHits: 2
+        minCoverage: 0.15
+        # 纠正惩罚：被纠正过的 lesson 乘子（越小越不响）
+        correctedPenalty: 0.4
+        # 短指令静默：短于 minQueryLen 且关键词命中 <= quietMaxKwHits 时不注入
+        minQueryLen: 6
+        quietMaxKwHits: 1
+        # 认知层：把用户/助手消息记为 observation（证据链底座）
+        cognition:
+          observe: true
+          maxInjectChars: 9000
